@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Lesson: Shopping, Bargaining & At the Doctor 英语课</title>
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#1f2a37;--mut:#667085;--line:#e3dfd3;--acc:#0f766e;--acc2:#e6f4f1;--ok:#15803d;--okbg:#dcfce7;--bad:#b91c1c;--badbg:#fee2e2;--warn:#fef3c7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif}
+header{background:var(--acc);color:#fff;padding:22px 16px 16px;text-align:center}
+header h1{margin:0;font-size:1.5rem}
+header p{margin:4px 0 0;opacity:.9}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;max-width:980px;margin:auto}
+.tabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:.9rem;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tools{display:flex;gap:10px;align-items:center;justify-content:space-between;max-width:980px;margin:auto;padding:0 12px 8px;font-size:.85rem;color:var(--mut);flex-wrap:wrap}
+.prog{flex:1;min-width:140px;height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+main{max-width:980px;margin:auto;padding:16px 12px 80px}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 16px}
+h2{margin:.1em 0 .5em;font-size:1.25rem}
+h3{margin:1em 0 .4em;font-size:1.05rem;color:var(--acc)}
+.zh{color:var(--mut);font-size:.9em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.say{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;text-align:left;font:inherit;color:var(--ink);display:block;width:100%}
+.say:hover,.say:focus-visible{background:var(--acc2);border-color:var(--acc)}
+.say b{display:block}
+.say::before{content:"🔊 ";font-size:.8em}
+.line{display:flex;gap:8px;margin:6px 0}
+.line .who{flex:none;width:64px;font-weight:600;color:var(--acc);padding-top:8px;font-size:.85rem}
+.btn{border:0;background:var(--acc);color:#fff;border-radius:8px;padding:7px 14px;font:inherit;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+.btn.sm{padding:3px 9px;font-size:.85rem}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:var(--acc2)}
+.tw{overflow-x:auto}
+.note{background:var(--warn);border-radius:10px;padding:9px 12px;margin:10px 0}
+.x{color:var(--bad)}.v{color:var(--ok);font-weight:600}
+.item{border-top:1px dashed var(--line);padding:10px 0}
+.item:first-of-type{border-top:0}
+.q{font-weight:600;margin-bottom:6px}
+.num{color:var(--mut);font-weight:400;margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:7px}
+.opt,.tok{border:1px solid #cfcabb;background:#fff;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer;color:var(--ink)}
+.opt:hover,.tok:hover{border-color:var(--acc)}
+.opt.ok,.tok.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.opt.sel{background:var(--acc2);border-color:var(--acc)}
+.opt:disabled{cursor:default;opacity:.85}
+input.gap{font:inherit;border:0;border-bottom:2px solid var(--acc);width:130px;padding:2px 4px;text-align:center;background:#fbfaf6;color:var(--ink)}
+input.gap.ok{background:var(--okbg);border-color:var(--ok)}
+input.gap.bad{background:var(--badbg);border-color:var(--bad)}
+.fb{font-size:.9rem;margin-top:5px;min-height:1.2em}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.built{min-height:42px;border:1px dashed #cfcabb;border-radius:8px;padding:5px;display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;background:#fbfaf6}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cols div{display:flex;flex-direction:column;gap:6px}
+.tl{font-family:Consolas,monospace;background:#fbfaf6;border:1px solid var(--line);border-radius:8px;padding:10px;white-space:pre;overflow-x:auto;font-size:.85rem}
+#warn{display:none;background:var(--badbg);color:var(--bad);padding:8px 12px;text-align:center}
+@media(max-width:560px){.line .who{width:50px}input.gap{width:100px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🛍️ Shopping & Bargaining · 🩺 At the Doctor</h1>
+  <p>购物砍价 · 看医生 · 一般过去时 & 过去进行时 — click anything with 🔊 to hear it 点击 🔊 听发音</p>
+</header>
+<div id="warn">⚠️ 你的浏览器不支持语音朗读。请使用 Chrome、Edge 或 Safari。 Your browser cannot play speech — please use Chrome, Edge or Safari.</div>
+<div class="bar">
+  <div class="tabs" id="tabs"></div>
+  <div class="tools">
+    <span id="score">0 / 0</span><div class="prog"><i id="pb"></i></div>
+    <label>语速 Speed <select id="rate"><option value="1">Normal 正常</option><option value="0.7" selected>Slow 慢</option><option value="0.5">Very slow 很慢</option></select></label>
+    <button class="btn ghost sm" id="reset">↺ Reset 重做本页</button>
+  </div>
+</div>
+<main id="main"></main>
+
+<script>
+/* ---------- SPEECH ---------- */
+const synth = window.speechSynthesis; let voice = null;
+function pickVoice(){ if(!synth) return;
+  const vs = synth.getVoices().filter(v=>/^en/i.test(v.lang)); if(!vs.length) return;
+  const score = v => (/en[-_]US/i.test(v.lang)?4:/en[-_]GB/i.test(v.lang)?2:0) + (/natural|google|samantha|aria|jenny/i.test(v.name)?3:0);
+  voice = vs.sort((a,b)=>score(b)-score(a))[0]; }
+if(synth){ pickVoice(); synth.onvoiceschanged = pickVoice; } else document.getElementById('warn').style.display='block';
+function speak(text, opt={}){ if(!synth) return;
+  if(!opt.queue) synth.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/[✓✗→]/g,' '));
+  u.lang = 'en-US'; if(voice) u.voice = voice;
+  u.rate = +document.getElementById('rate').value; u.pitch = opt.pitch||1;
+  synth.speak(u); }
+
+/* ---------- CONTENT ---------- */
+const V = (en,zh)=>({en,zh});
+const SHOP_VOCAB = [V("price","价格"),V("discount","折扣"),V("bargain","讨价还价"),V("cheap","便宜的"),V("expensive","贵的"),V("cash","现金"),V("change","找零；零钱"),V("receipt","收据；小票"),V("size","尺码"),V("try on","试穿"),V("fitting room","试衣间"),V("customer","顾客"),V("shop assistant","店员"),V("seller","卖家"),V("on sale","打折出售"),V("refund","退款"),V("exchange","换货"),V("pay","付款"),V("cost","花费；价钱为"),V("quality","质量"),V("credit card","信用卡"),V("market","市场")];
+const SHOP_PHR = [V("How much is this?","这个多少钱？"),V("That's too expensive.","太贵了。"),V("Can you give me a discount?","能给我打个折吗？"),V("What's your best price?","最低多少钱？"),V("How about one hundred yuan?","一百元怎么样？"),V("That's my final offer.","这是我最后的出价。"),V("It's a deal!","成交！"),V("I'll take it.","我买了。"),V("I'm just looking, thanks.","我只是看看，谢谢。"),V("Can I try this on?","我可以试穿吗？"),V("Do you have this in a bigger size?","这个有大一号的吗？"),V("Can I pay by card?","可以刷卡吗？")];
+const SHOP_DLG = [["Seller","Hello! Can I help you?","你好！需要帮忙吗？"],["Li Wei","Yes, how much is this jacket?","是的，这件夹克多少钱？"],["Seller","It's four hundred yuan. Very good quality!","四百元。质量非常好！"],["Li Wei","Four hundred? That's too expensive. I saw the same jacket for two hundred and fifty yesterday.","四百？太贵了。我昨天看到一样的夹克才二百五。"],["Seller","Really? Where did you see it?","真的吗？你在哪儿看到的？"],["Li Wei","I was walking past another shop when I saw it. Can you give me a discount?","我路过另一家店的时候看到的。能给我打个折吗？"],["Seller","OK, OK. How about three hundred and fifty?","好吧好吧。三百五怎么样？"],["Li Wei","Hmm. What's your best price?","嗯……最低多少钱？"],["Seller","Three hundred. That's my final offer.","三百。这是我最后的出价。"],["Li Wei","How about two hundred and eighty? I'll pay cash.","二百八怎么样？我付现金。"],["Seller","All right, it's a deal! Here you are.","好吧，成交！给你。"],["Li Wei","Thank you. Can I have a receipt, please?","谢谢。可以给我一张小票吗？"]];
+const DOC_VOCAB = [V("headache","头痛"),V("fever","发烧"),V("cough","咳嗽"),V("sore throat","喉咙痛"),V("stomachache","胃痛；肚子痛"),V("cold","感冒"),V("flu","流感"),V("medicine","药"),V("pill","药片"),V("prescription","处方"),V("appointment","预约"),V("symptom","症状"),V("temperature","体温"),V("pain","疼痛"),V("dizzy","头晕的"),V("allergic","过敏的"),V("injection","打针；注射"),V("pharmacy","药店"),V("patient","病人"),V("nurse","护士"),V("hurt","疼；弄伤"),V("rest","休息")];
+const DOC_PHR = [V("What's the matter?","怎么了？"),V("I don't feel well.","我不舒服。"),V("I have a headache.","我头痛。"),V("My throat hurts.","我喉咙痛。"),V("When did it start?","什么时候开始的？"),V("It started last night.","昨晚开始的。"),V("Let me take your temperature.","我给你量一下体温。"),V("Take this medicine three times a day.","这个药一天吃三次。"),V("You should rest and drink a lot of water.","你应该休息，多喝水。"),V("Are you allergic to any medicine?","你对什么药过敏吗？"),V("I'd like to make an appointment.","我想预约。"),V("Get well soon!","早日康复！")];
+const DOC_DLG = [["Doctor","Good morning. What's the matter?","早上好。怎么了？"],["Chen","I don't feel well. I have a headache and a sore throat.","我不舒服。我头痛，喉咙也痛。"],["Doctor","When did it start?","什么时候开始的？"],["Chen","It started last night. I was cooking dinner when I began to feel dizzy.","昨晚开始的。我正在做晚饭的时候开始觉得头晕。"],["Doctor","Did you take any medicine?","你吃药了吗？"],["Chen","No, I didn't. I just went to bed early.","没有。我只是早早睡了。"],["Doctor","Let me take your temperature. Thirty-eight point five. You have a fever.","我给你量一下体温。三十八度五。你发烧了。"],["Chen","Is it serious?","严重吗？"],["Doctor","No, it's just the flu. Are you allergic to any medicine?","不严重，只是流感。你对什么药过敏吗？"],["Chen","No, I'm not.","没有。"],["Doctor","Good. Take this medicine three times a day and drink a lot of water.","好。这个药一天吃三次，多喝水。"],["Chen","Thank you, doctor.","谢谢医生。"],["Doctor","Get well soon!","早日康复！"]];
+const IRR = "buy bought,pay paid,cost cost,sell sold,spend spent,go went,come came,get got,give gave,take took,have had,feel felt,hurt hurt,eat ate,drink drank,see saw,say said,tell told,find found,make made,wear wore,choose chose,catch caught,sleep slept,fall fell,break broke,cut cut,put put,think thought,bring brought,begin began,wake woke,sit sat,leave left,ring rang,lose lost".split(",").map(s=>s.split(" "));
+
+const M=(q,o,zh)=>({q,o,zh});           // multiple choice: first option is correct (shuffled on screen)
+const T=(q,...a)=>({q,a});              // typing: one answer per blank, alternatives with |
+const P=(say,o)=>({q:"🔊 "+say,say,o}); // with audio prompt
+
+const G_PAST = `
+<h2>Simple Past 一般过去时</h2>
+<p><b>Use 用法:</b> a <b>finished</b> action at a <b>finished time</b> in the past.<br><span class="zh">表示在过去某个时间已经完成的动作或状态。</span></p>
+<div class="note">🇨🇳 中文说"我昨天<b>买了</b>一件夹克"，动词"买"不变，只加"了"。英语<b>必须改变动词</b>：buy → <b>bought</b>。<br>✗ <span class="x">Yesterday I buy a jacket.</span> → ✓ <span class="v">Yesterday I bought a jacket.</span></div>
+<h3>1. Form 结构</h3>
+<div class="tw"><table><tr><th></th><th>Normal verbs 实义动词</th><th>be (was / were)</th></tr>
+<tr><td>➕ 肯定</td><td>I <b>bought</b> a jacket.</td><td>I / he / she / it <b>was</b> sick.<br>You / we / they <b>were</b> sick.</td></tr>
+<tr><td>➖ 否定</td><td>I <b>didn't buy</b> a jacket.<br><span class="zh">didn't + 动词原形</span></td><td>I <b>wasn't</b> sick.<br>They <b>weren't</b> sick.</td></tr>
+<tr><td>❓ 疑问</td><td><b>Did</b> you <b>buy</b> a jacket?<br>Yes, I did. / No, I didn't.</td><td><b>Was</b> he sick? <b>Were</b> you sick?<br>Yes, he was. / No, I wasn't.</td></tr>
+<tr><td>Wh- 特殊疑问</td><td>Where <b>did</b> you <b>buy</b> it?<br>How much <b>did</b> it <b>cost</b>?</td><td>Where <b>were</b> you?<br>How <b>was</b> the doctor?</td></tr></table></div>
+<div class="note">⚠️ <b>常见错误:</b> 用了 did / didn't 以后，动词要用<b>原形</b>！<br>✗ <span class="x">I didn't bought it.</span> → ✓ <span class="v">I didn't buy it.</span><br>✗ <span class="x">Did you went to the doctor?</span> → ✓ <span class="v">Did you go to the doctor?</span><br>✗ <span class="x">I didn't be sick.</span> → ✓ <span class="v">I wasn't sick.</span></div>
+<h3>2. Regular verbs: spelling of -ed 规则动词拼写</h3>
+<div class="tw"><table><tr><th>Rule 规则</th><th>Examples 例子</th></tr>
+<tr><td>大多数动词 + <b>ed</b></td><td>work → worked, visit → visited, cough → coughed</td></tr>
+<tr><td>以 e 结尾 + <b>d</b></td><td>like → liked, use → used, close → closed</td></tr>
+<tr><td>辅音 + y → <b>ied</b></td><td>study → studied, try → tried, cry → cried</td></tr>
+<tr><td>元音 + y → + ed</td><td>play → played, stay → stayed</td></tr>
+<tr><td>"辅音+元音+辅音"结尾的重读音节 → 双写 + ed</td><td>stop → stopped, plan → planned, shop → shopped</td></tr></table></div>
+<h3>3. Pronunciation of -ed 发音 (click 点击听)</h3>
+<div class="tw"><table><tr><th>/t/</th><th>/d/</th><th>/ɪd/</th></tr>
+<tr><td class="zh">清辅音后 (p, k, f, s, sh, ch)</td><td class="zh">浊辅音和元音后</td><td class="zh">t 或 d 后 (多一个音节)</td></tr>
+<tr><td data-say>worked, stopped, washed, coughed, asked</td><td data-say>played, called, opened, bargained, tried</td><td data-say>wanted, needed, visited, started, decided</td></tr></table></div>
+<h3>4. Irregular verbs 不规则动词 (click 点击听)</h3>
+<div class="grid" id="irr"></div>
+<h3>5. Time words 时间词</h3>
+<p data-say>yesterday, last night, last week, two days ago, this morning, in 2020, when I was a child</p>
+<p class="zh">昨天 · 昨晚 · 上周 · 两天前 · 今天早上 · 在2020年 · 我小时候</p>`;
+
+const G_CONT = `
+<h2>Past Continuous 过去进行时</h2>
+<p><b>Use 用法:</b> an action that was <b>in progress</b> (not finished) at a moment in the past.<br><span class="zh">表示过去某一时刻<b>正在进行</b>的动作，相当于中文的"当时正在……"。</span></p>
+<h3>1. Form 结构: was / were + verb-ing</h3>
+<div class="tw"><table><tr><th></th><th>I / he / she / it</th><th>you / we / they</th></tr>
+<tr><td>➕</td><td>I <b>was waiting</b>.</td><td>They <b>were waiting</b>.</td></tr>
+<tr><td>➖</td><td>She <b>wasn't waiting</b>.</td><td>We <b>weren't waiting</b>.</td></tr>
+<tr><td>❓</td><td><b>Was</b> he <b>waiting</b>? Yes, he was.</td><td><b>Were</b> you <b>waiting</b>? No, we weren't.</td></tr>
+<tr><td>Wh-</td><td>What <b>was</b> she <b>doing</b>?</td><td>Where <b>were</b> they <b>going</b>?</td></tr></table></div>
+<h3>2. Spelling of -ing 拼写</h3>
+<div class="tw"><table><tr><th>Rule 规则</th><th>Examples 例子</th></tr>
+<tr><td>大多数动词 + <b>ing</b></td><td>wait → waiting, pay → paying, cough → coughing</td></tr>
+<tr><td>去掉不发音的 e + ing</td><td>make → making, take → taking, have → having</td></tr>
+<tr><td>"辅音+元音+辅音"结尾 → 双写 + ing</td><td>shop → shopping, run → running, sit → sitting</td></tr>
+<tr><td>ie → <b>ying</b></td><td>lie → lying, die → dying</td></tr></table></div>
+<h3>3. When do we use it? 四种用法</h3>
+<div class="tw"><table><tr><th>Use 用法</th><th>Example 例句 (click 点击听)</th></tr>
+<tr><td>① 过去某一时刻正在做</td><td data-say>At eight o'clock last night, I was shopping online.</td></tr>
+<tr><td>② 一个长动作被短动作打断<br><span class="zh">长动作 = 过去进行时，短动作 = 一般过去时</span></td><td data-say>I was walking home when it started to rain.</td></tr>
+<tr><td>③ 两个动作同时进行 (while)</td><td data-say>While I was waiting, the nurse was writing notes.</td></tr>
+<tr><td>④ 故事的背景描写</td><td data-say>The sun was shining and people were shopping in the market.</td></tr></table></div>
+<div class="note">⚠️ <b>状态动词</b>一般不用进行时: know, want, like, need, believe, understand, have (= 拥有)<br>✗ <span class="x">I was knowing the price.</span> → ✓ <span class="v">I knew the price.</span><br>✗ <span class="x">He was wanting a discount.</span> → ✓ <span class="v">He wanted a discount.</span></div>`;
+
+const G_MIX = `
+<h2>Simple Past vs Past Continuous 两种时态对比</h2>
+<div class="tw"><table><tr><th>Simple Past 一般过去时</th><th>Past Continuous 过去进行时</th></tr>
+<tr><td>完成的动作 · 短动作 · 一个接一个的动作</td><td>正在进行的动作 · 长动作 · 背景</td></tr>
+<tr><td data-say>I paid, took the bag and left.</td><td data-say>I was paying when my phone rang.</td></tr></table></div>
+<h3>when 和 while</h3>
+<div class="tl">past ─────────────────────────────────────────► now
+        ~~~~~~ I was walking home ~~~~~~      (long 长动作: was/were + -ing)
+                        ✗
+                 it started to rain           (short 短动作: simple past)</div>
+<p data-say>I was walking home when it started to rain.</p>
+<p data-say>While I was walking home, it started to rain.</p>
+<p class="zh"><b>when</b> + 短动作 (一般过去时) · <b>while</b> + 长动作 (过去进行时)</p>
+<div class="note">比较 Compare:<br>
+<span data-say>When the doctor came in, I was sitting on the bed.</span> <span class="zh">医生进来时，我<b>正坐在</b>床上。(先坐着，医生后进来)</span><br>
+<span data-say>When the doctor came in, I stood up.</span> <span class="zh">医生进来后，我<b>站了起来</b>。(医生先进来，我再站起来)</span></div>`;
+
+const UNITS = [
+{id:"shop",tab:"🛍️ Shopping 购物砍价",title:"Shopping & Bargaining 购物与砍价",vocab:SHOP_VOCAB,phr:SHOP_PHR,dlg:SHOP_DLG,dlgTitle:"Dialogue: At the market 对话：在市场",ex:[
+ {type:"match",title:"Match the words 词语配对",pairs:[["discount","折扣"],["receipt","收据；小票"],["cash","现金"],["refund","退款"],["fitting room","试衣间"],["expensive","贵的"],["bargain","讨价还价"],["change","找零"]]},
+ {type:"mcq",title:"Choose the right word 选词填空",items:[
+  M("How ___ is this jacket?",["much","many","old"]),M("That's too ___. Can you make it cheaper?",["expensive","cheap","small"]),M("Can I ___ this shirt on?",["try","take","look"]),M("Do you have this in a bigger ___?",["size","price","money"]),M("It's too expensive. Can you give me a ___?",["discount","market","size"]),M("I'm just ___, thanks.",["looking","seeing","watching"]),M("Can I pay ___ card?",["by","in","at"]),M("Here is your ___. You gave me 100 and it cost 80.",["change","chance","charge"]),M("These shoes are ___ sale. They are 50% off.",["on","in","at"]),M("I'd like my money back. Can I have a ___?",["refund","discount","size"]),M("What's your best ___?",["price","cost","money"]),M("A: How about 80 yuan?  B: OK, it's a ___!",["deal","dear","meal"])]},
+ {type:"mcq",title:"Choose the best answer 选择最佳回答",items:[
+  M("Can I help you?",["I'm just looking, thanks.","Yes, I help you.","It's a deal."]),M("How much are these shoes?",["They're 200 yuan.","It's 200 yuan.","They're size 40."]),M("That's my final offer.",["OK, I'll take it.","Yes, I'm final.","How much is it?"]),M("Can I try it on?",["Sure. The fitting room is over there.","Sure. It's 50 yuan.","No, I'm just looking."]),M("Would you like to pay by cash or card?",["Card, please.","Yes, please.","It's too expensive."])]},
+ {type:"order",title:"Put the words in order 连词成句",items:["How much are these shoes?","Can you give me a discount?","That is too expensive for me.","I will take two of them.","Do you have this in red?","Where is the fitting room?","Can I pay by credit card?","What is your best price?"]},
+ {type:"listen",title:"Listen and choose 听音选择",items:[
+  P("How much are they?",["How much are they?","How much is it?","How many are there?"]),P("It's fifteen yuan.",["It's fifteen yuan.","It's fifty yuan.","It's five yuan."]),P("I'll take it.",["I'll take it.","I'll make it.","I'll shake it."]),P("That's not expensive.",["That's not expensive.","That's too expensive.","That's very expensive."]),P("Can I try it on?",["Can I try it on?","Can I turn it on?","Can I tie it on?"]),P("The price was thirty dollars.",["The price was thirty dollars.","The price was thirteen dollars.","The price was forty dollars."])]},
+ {type:"type",title:"Shopping in the past: type the verb 用过去式填空",items:[
+  T("Yesterday I ___ (go) to the market.","went"),T("I ___ (buy) a jacket for 280 yuan.","bought"),T("The seller ___ (want) 400 yuan at first.","wanted"),T("I ___ (not pay) 400. It was too expensive.","didn't pay|did not pay"),T("How much ___ you pay in the end?","did"),T("He ___ (give) me a discount.","gave")]}
+]},
+{id:"doc",tab:"🩺 Doctor 看医生",title:"At the Doctor 看医生",vocab:DOC_VOCAB,phr:DOC_PHR,dlg:DOC_DLG,dlgTitle:"Dialogue: At the clinic 对话：在诊所",ex:[
+ {type:"match",title:"Match the words 词语配对",pairs:[["headache","头痛"],["fever","发烧"],["cough","咳嗽"],["sore throat","喉咙痛"],["medicine","药"],["prescription","处方"],["appointment","预约"],["pharmacy","药店"]]},
+ {type:"mcq",title:"Choose the right word 选词填空",items:[
+  M("A: What's the ___?  B: I have a bad headache.",["matter","thing","wrong"]),M("I have a sore ___.",["throat","fever","cough"]),M("Let me ___ your temperature.",["take","make","do"]),M("Take this medicine three ___ a day.",["times","time","hours"]),M("Are you allergic ___ any medicine?",["to","with","for"]),M("You should ___ in bed and rest.",["stay","run","stand"]),M("I'd like to ___ an appointment.",["make","do","take"]),M("My stomach ___.",["hurts","pains","sicks"]),M("I have a ___ of 39 degrees.",["temperature","cough","headache"]),M("The doctor gave me a ___ for some medicine.",["prescription","receipt","discount"]),M("I feel ___. I need to sit down.",["dizzy","busy","easy"]),M("Get ___ soon!",["well","good","fine"])]},
+ {type:"mcq",title:"Choose the best answer 选择最佳回答",items:[
+  M("What's the matter?",["I don't feel well.","I'm a doctor.","Three times a day."]),M("When did it start?",["It started last night.","It starts tomorrow.","Three times a day."]),M("How often should I take it?",["Twice a day, after meals.","Two days ago.","For a headache."]),M("Are you allergic to anything?",["No, I'm not.","No, I don't.","No, I wasn't allergic."]),M("Did you take any medicine?",["No, I didn't.","No, I wasn't.","No, I don't took."])]},
+ {type:"order",title:"Put the words in order 连词成句",items:["I have a terrible headache.","When did the pain start?","Let me take your temperature.","Take two pills after every meal.","You should drink a lot of water.","I would like to make an appointment.","Are you allergic to any medicine?","My throat hurt when I woke up."]},
+ {type:"listen",title:"Listen and choose 听音选择",items:[
+  P("I have a cough.",["I have a cough.","I have a cold.","I have a coat."]),P("Take it three times a day.",["Take it three times a day.","Take it two times a day.","Take it three times a week."]),P("My throat hurts.",["My throat hurts.","My tooth hurts.","My foot hurts."]),P("I feel dizzy.",["I feel dizzy.","I feel busy.","I feel sleepy."]),P("The doctor gave me some advice.",["The doctor gave me some advice.","The doctor gave me some medicine.","The doctor gave me some rice."]),P("I couldn't sleep last night.",["I couldn't sleep last night.","I could sleep last night.","I couldn't sleep last week."])]},
+ {type:"type",title:"At the doctor in the past: type the verb 用过去式填空",items:[
+  T("I ___ (feel) terrible yesterday.","felt"),T("I ___ (have) a high fever last night.","had"),T("The doctor ___ (take) my temperature.","took"),T("She ___ (tell) me to rest.","told"),T("I ___ (not go) to work yesterday.","didn't go|did not go"),T("___ you take your medicine this morning?","Did")]}
+]},
+{id:"past",tab:"⏱️ Simple Past 一般过去时",grammar:G_PAST,ex:[
+ {type:"type",title:"Regular verbs: write the past form 规则动词过去式",items:["work worked","stop stopped","study studied","like liked","play played","try tried","plan planned","visit visited","cough coughed","bargain bargained"].map(s=>{const[a,b]=s.split(" ");return T(a+" → ___",b)})},
+ {type:"type",title:"Irregular verbs: write the past form 不规则动词过去式",items:["buy bought","pay paid","cost cost","sell sold","spend spent","go went","give gave","take took","feel felt","hurt hurt","eat ate","tell told","catch caught","wear wore"].map(s=>{const[a,b]=s.split(" ");return T(a+" → ___",b)})},
+ {type:"mcq",title:"Choose the correct form 选择正确形式",items:[
+  M("I ___ a new phone last week.",["bought","buy","buyed"]),M("She didn't ___ the dress.",["buy","bought","buys"],"didn't + 动词原形"),M("___ you see the doctor yesterday?",["Did","Do","Were"]),M("Last year these shoes ___ 300 yuan.",["cost","costed","costing"],"cost 的过去式还是 cost"),M("We ___ at the market yesterday morning.",["were","was","did"]),M("He ___ sick last weekend.",["was","were","did"]),M("Where ___ you buy that bag?",["did","was","were"]),M("I ___ have a fever two days ago.",["didn't","wasn't","don't"]),M("They ___ happy with the price.",["weren't","wasn't","didn't"],"be 动词的否定: wasn't / weren't"),M("Which sentence is correct? 哪句正确？",["Did she pay by card?","Did she paid by card?","Does she paid by card?"]),M("Which sentence is correct? 哪句正确？",["I didn't go to the doctor.","I didn't went to the doctor.","I not went to the doctor."]),M("___ the medicine expensive?",["Was","Did","Were"])]},
+ {type:"listen",title:"Listen: how is -ed pronounced? 听音：-ed 怎么读？",items:["worked /t/","wanted /ɪd/","played /d/","stopped /t/","needed /ɪd/","called /d/","coughed /t/","visited /ɪd/","bargained /d/"].map(s=>{const[w,p]=s.split(" ");return {q:"🔊 "+w,say:w,o:[p,...["/t/","/d/","/ɪd/"].filter(x=>x!==p)],keep:1}})},
+ {type:"order",title:"Questions and negatives 疑问句和否定句",items:["Did you buy anything at the market?","I did not pay the full price.","Where did you get that jacket?","She was not at home last night.","How much did the medicine cost?","We did not see the doctor yesterday.","Were you sick last week?","What did the doctor say to you?"]},
+ {type:"type",title:"Complete the sentences 完成句子",items:[
+  T("The seller ___ (ask) for 500 yuan.","asked"),T("I ___ (say) it was too much.","said"),T("We ___ (find) a cheaper shop.","found"),T("She ___ (not have) enough cash.","didn't have|did not have"),T("He ___ (break) his arm last year.","broke"),T("I ___ (sleep) for ten hours.","slept"),T("The nurse ___ (give) me an injection.","gave"),T("They ___ (be) very tired after shopping.","were"),T("I ___ (be) at the hospital this morning.","was"),T("We ___ (not be) late for the appointment.","weren't|were not")]}
+]},
+{id:"cont",tab:"🔄 Past Continuous 过去进行时",grammar:G_CONT,ex:[
+ {type:"type",title:"Write the -ing form 写出 -ing 形式",items:["shop shopping","make making","wait waiting","run running","lie lying","sit sitting","cough coughing","pay paying"].map(s=>{const[a,b]=s.split(" ");return T(a+" → ___",b)})},
+ {type:"type",title:"Complete with the past continuous 用过去进行时填空",items:[
+  T("At 3 p.m. yesterday I ___ (shop) with my mother.","was shopping"),T("They ___ (wait) for the doctor at ten o'clock.","were waiting"),T("She ___ (not feel) well all morning.","wasn't feeling|was not feeling"),T("What ___ you ___ (do) at nine last night?","were","doing"),T("The children ___ (cough) all night.","were coughing"),T("I ___ (look) for a cheap coat.","was looking"),T("He ___ (not listen) to the doctor.","wasn't listening|was not listening"),T("___ she ___ (wear) a red dress?","Was","wearing"),T("We ___ (bargain) with the seller for ten minutes.","were bargaining"),T("It ___ (rain), so we stayed in the mall.","was raining")]},
+ {type:"mcq",title:"Choose the correct form 选择正确形式",items:[
+  M("I ___ TV at 8 o'clock last night.",["was watching","were watching","am watching"]),M("They ___ in the waiting room.",["were sitting","was sitting","sitting"]),M("___ you sleeping when I called?",["Were","Was","Did"]),M("She ___ wearing a coat.",["wasn't","weren't","didn't"]),M("Which sentence is correct? 哪句正确？",["I knew the price.","I was knowing the price.","I was know the price."],"know 是状态动词，不用进行时"),M("Which sentence is correct? 哪句正确？",["He wanted a discount.","He was wanting a discount.","He were wanting a discount."],"want 是状态动词，不用进行时"),M("What ___ the doctor doing?",["was","were","did"]),M("While we ___, the shop closed.",["were talking","was talking","are talking"]),M("The patients ___ quietly.",["were waiting","was waiting","waiting"]),M("My head ___ all day yesterday.",["was hurting","were hurting","is hurting"])]},
+ {type:"order",title:"Put the words in order 连词成句",items:["I was looking for a birthday present.","What were you doing at the hospital?","She was not feeling well yesterday evening.","We were waiting in a long line.","Was the doctor talking to a patient?","They were shopping when I called them."]}
+]},
+{id:"mix",tab:"⚖️ Past vs Continuous 对比",grammar:G_MIX,ex:[
+ {type:"mcq",title:"Simple past or past continuous? 选择正确时态",items:[
+  M("I ___ home when I saw a sale sign.",["was walking","walked","am walking"]),M("When the doctor came in, I ___ a magazine.",["was reading","am reading","reads"]),M("While she ___ shoes, someone took her bag.",["was trying on","tried on","tries on"],"while + 长动作 → 过去进行时"),M("I was paying when my phone ___.",["rang","was ringing","rings"],"when + 短动作 → 一般过去时"),M("He ___ his leg while he was playing football.",["broke","was breaking","breaks"]),M("It ___ when we left the hospital.",["was raining","rains","is raining"]),M("She paid, ___ the bag and left the shop.",["took","was taking","takes"],"一个接一个的动作 → 一般过去时"),M("I was waiting for the bus ___ it started to rain.",["when","while","during"]),M("What ___ when the nurse called your name?",["were you doing","did you doing","you were doing"]),M("I ___ the price, so I didn't ask.",["knew","was knowing","know"]),M("First I ___ a fever, then I started coughing.",["had","was having","have"]),M("While the doctor ___ my throat, the nurse was writing notes.",["was checking","checks","is checking"]),M("I ___ my wallet while I was shopping.",["lost","was losing","lose"]),M("The seller ___ 'OK' and gave me the bag.",["said","was saying","says"]),M("At 7 a.m. I ___, so I didn't hear the phone.",["was sleeping","sleep","am sleeping"])]},
+ {type:"type",title:"Type both verbs 两个动词都要填",items:[
+  T("I ___ (shop) online when the doorbell ___ (ring).","was shopping","rang"),T("While we ___ (bargain), it ___ (start) to rain.","were bargaining","started"),T("She ___ (cut) her finger while she ___ (cook).","cut","was cooking"),T("When I ___ (wake) up, my head ___ (hurt).","woke","was hurting|hurt"),T("The doctor ___ (write) a prescription when the phone ___ (ring).","was writing","rang"),T("He ___ (fall) while he ___ (run) to the pharmacy.","fell","was running"),T("What ___ you ___ (do) when you ___ (hurt) your back?","were","doing","hurt"),T("I ___ (see) a beautiful dress while I ___ (walk) through the mall.","saw","was walking"),T("They ___ (not listen) when the nurse ___ (call) their names.","weren't listening|were not listening","called"),T("While I ___ (wait) in line, a man ___ (push) in front of me.","was waiting","pushed"),T("When we ___ (arrive), the seller ___ (close) the shop.","arrived","was closing"),T("I ___ (pay) for the shoes and ___ (leave).","paid","left")]},
+ {type:"type",title:"Story: Lily's bad day 故事：莉莉倒霉的一天",items:[
+  T("Last Saturday Lily ___ (go) to the market.","went"),T("The sun ___ (shine) and many people ___ (shop).","was shining","were shopping"),T("She ___ (see) a nice scarf and ___ (ask) the price.","saw","asked"),T("While she ___ (bargain) with the seller, she ___ (begin) to feel dizzy.","was bargaining","began"),T("She ___ (sit) down and ___ (drink) some water.","sat","drank"),T("Her friend ___ (take) her to the doctor.","took"),T("While they ___ (wait), Lily's head ___ (hurt) a lot.","were waiting","was hurting|hurt"),T("The doctor ___ (say) she ___ (need) rest.","said","needed"),T("She ___ (not buy) the scarf, but she ___ (get) well quickly!","didn't buy|did not buy","got")]}
+]}];
+
+/* ---------- ENGINE ---------- */
+const $ = (t,cls,html)=>{const e=document.createElement(t); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e;};
+const shuffle = a=>{a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a;};
+const norm = s=>s.toLowerCase().replace(/[’‘`]/g,"'").replace(/[.?!,]/g,"").replace(/\s+/g," ").trim();
+const main = document.getElementById('main'), tabs = document.getElementById('tabs');
+let cur = 0, total = 0, done = 0;
+function point(){ done++; upd(); }
+function upd(){ document.getElementById('score').textContent = `✅ ${done} / ${total}`; document.getElementById('pb').style.width = (total?done/total*100:0)+'%';
+  if(total && done===total) speak("Well done! You finished this page."); }
+function sayBtn(text){ const b=$('button','btn ghost sm','🔊'); b.type='button'; b.title='Listen 听'; b.onclick=()=>speak(text); return b; }
+function sayCard(en,zh){ const b=$('button','say',`<b>${en}</b><span class="zh">${zh||''}</span>`); b.onclick=()=>speak(en); return b; }
+
+function render(){
+  const u = UNITS[cur]; main.innerHTML=''; total=0; done=0; synth&&synth.cancel();
+  [...tabs.children].forEach((b,i)=>b.classList.toggle('on',i===cur));
+  if(u.grammar){ const s=$('section','card',u.grammar); main.append(s);
+    s.querySelectorAll('[data-say]').forEach(e=>{ e.style.cursor='pointer'; e.title='Click to listen 点击听'; e.insertAdjacentText('afterbegin','🔊 '); e.onclick=()=>speak(e.textContent); });
+    const g=s.querySelector('#irr'); if(g) IRR.forEach(([a,b])=>{const c=$('button','say',`<b>${a} → ${b}</b>`); c.onclick=()=>speak(a+', '+b); g.append(c);}); }
+  if(u.vocab){ const s=$('section','card',`<h2>${u.title}</h2><h3>Vocabulary 词汇 — click to listen 点击听</h3>`); const g=$('div','grid'); u.vocab.forEach(v=>g.append(sayCard(v.en,v.zh))); s.append(g);
+    s.append($('h3','','Useful phrases 常用句')); const g2=$('div','grid'); g2.style.gridTemplateColumns='repeat(auto-fill,minmax(260px,1fr))'; u.phr.forEach(v=>g2.append(sayCard(v.en,v.zh))); s.append(g2); main.append(s); }
+  if(u.dlg){ const s=$('section','card',`<h2>${u.dlgTitle}</h2>`); const all=$('button','btn','▶ Play all 播放全部'); const stop=$('button','btn ghost','■ Stop 停止'); stop.style.marginLeft='8px';
+    all.onclick=()=>{synth&&synth.cancel(); u.dlg.forEach(([w,en])=>speak(en,{queue:true,pitch:w===u.dlg[0][0]?0.8:1.2}));}; stop.onclick=()=>synth&&synth.cancel(); s.append(all,stop);
+    u.dlg.forEach(([w,en,zh])=>{const l=$('div','line'); l.append($('div','who',w), sayCard(en,zh)); s.append(l);}); main.append(s); }
+  u.ex.forEach((ex,i)=>{ const s=$('section','card',`<h2>✏️ Exercise ${i+1}: ${ex.title}</h2>`); ({mcq:exMcq,listen:exMcq,type:exType,order:exOrder,match:exMatch})[ex.type](ex,s); main.append(s); });
+  upd(); window.scrollTo(0,0);
+}
+
+function exMcq(ex,s){ ex.items.forEach((it,n)=>{ total++;
+  const d=$('div','item'), q=$('div','q',`<span class="num">${n+1}.</span>`), fb=$('div','fb'), o=$('div','opts'); const ans=it.o[0];
+  if(it.say){ const b=$('button','btn','🔊 Listen 听'); b.onclick=()=>speak(it.say); q.append(b); } else q.append(it.q);
+  (it.keep?["/t/","/d/","/ɪd/"]:shuffle(it.o)).forEach(t=>{ const b=$('button','opt'); b.textContent=t;
+    b.onclick=()=>{ if(t===ans){ b.classList.add('ok'); o.querySelectorAll('button').forEach(x=>x.disabled=true); fb.className='fb ok'; fb.textContent='✓ Correct! 正确！'+(it.zh?' — '+it.zh:''); point();
+        const full = it.say ? it.say : /_/.test(it.q) ? it.q.replace(/_+/,ans).replace(/[AB]:/g,'') : /Which sentence/.test(it.q) ? ans : it.q+' '+ans; speak(full); d.append(sayBtn(full)); }
+      else { b.classList.add('bad'); b.disabled=true; fb.className='fb bad'; fb.textContent='✗ Try again 再试一次'; } };
+    o.append(b); });
+  d.append(q,o,fb); s.append(d); }); }
+
+function exType(ex,s){ ex.items.forEach((it,n)=>{ total++;
+  const d=$('div','item'), q=$('div','q',`<span class="num">${n+1}.</span>`), fb=$('div','fb'); const ins=[];
+  it.q.split('___').forEach((part,i,arr)=>{ q.append(part); if(i<arr.length-1){ const inp=$('input','gap'); inp.autocomplete='off'; inp.autocapitalize='off'; inp.spellcheck=false; inp.setAttribute('aria-label','answer '+(i+1)); ins.push(inp); q.append(inp);} });
+  const chk=$('button','btn sm','Check 检查'), show=$('button','btn ghost sm','Answer 答案'); chk.style.margin='0 6px'; let solved=false;
+  const first = a=>a.split('|')[0];
+  const check=()=>{ if(solved) return; let ok=true; ins.forEach((inp,i)=>{ const good=it.a[i].split('|').some(a=>norm(a)===norm(inp.value)); inp.className='gap '+(good?'ok':'bad'); ok=ok&&good; });
+    if(ok){ solved=true; ins.forEach(x=>x.disabled=true); fb.className='fb ok'; fb.textContent='✓ Correct! 正确！'; point(); let k=0; const full=it.q.replace(/___/g,()=>first(it.a[k++])).replace(/\s*\([^)]*\)/g,'').replace('→',','); speak(full); d.append(sayBtn(full)); show.remove(); chk.remove(); }
+    else { fb.className='fb bad'; fb.textContent='✗ Try again 再试一次'; } };
+  chk.onclick=check; ins.forEach((inp,i)=>inp.onkeydown=e=>{ if(e.key==='Enter'){ ins[i+1]?ins[i+1].focus():check(); } });
+  show.onclick=()=>{ fb.className='fb'; fb.textContent='💡 '+it.a.map(first).join(' / '); };
+  d.append(q,chk,show,fb); s.append(d); }); }
+
+function exOrder(ex,s){ ex.items.forEach((sent,n)=>{ total++;
+  const words=sent.split(' '); let sh=shuffle(words); if(sh.join(' ')===sent) sh=[...words].reverse();
+  const d=$('div','item'), built=$('div','built'), bank=$('div','opts'), fb=$('div','fb'); built.setAttribute('aria-label','your sentence');
+  d.append($('div','q',`<span class="num">${n+1}.</span>`)); let solved=false;
+  sh.forEach(w=>{ const b=$('button','tok'); b.textContent=w; b.onclick=()=>{ if(solved) return; (b.parentNode===bank?built:bank).append(b); fb.textContent='';
+      if(!bank.children.length){ const got=[...built.children].map(x=>x.textContent).join(' ');
+        if(got===sent){ solved=true; [...built.children].forEach(x=>x.classList.add('ok')); fb.className='fb ok'; fb.textContent='✓ Correct! 正确！'; point(); speak(sent); d.append(sayBtn(sent)); }
+        else { fb.className='fb bad'; fb.textContent='✗ Not quite — click a word to move it back. 不对，点击单词可以放回去。'; } } };
+    bank.append(b); });
+  d.append(built,bank,fb); s.append(d); }); }
+
+function exMatch(ex,s){ total+=ex.pairs.length;
+  const wrap=$('div','cols'), L=$('div'), R=$('div'), fb=$('div','fb'); let sel=null;
+  shuffle(ex.pairs).forEach(([en])=>{ const b=$('button','opt'); b.textContent='🔊 '+en; b.onclick=()=>{ speak(en); L.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); sel={en,b}; }; L.append(b); });
+  shuffle(ex.pairs).forEach(([en,zh])=>{ const b=$('button','opt'); b.textContent=zh; b.onclick=()=>{ if(!sel){ fb.className='fb'; fb.textContent='👈 First click an English word. 先点击一个英语单词。'; return; }
+      if(sel.en===en){ [b,sel.b].forEach(x=>{x.className='opt ok'; x.disabled=true;}); sel=null; fb.className='fb ok'; fb.textContent='✓ Correct! 正确！'; point(); }
+      else { fb.className='fb bad'; fb.textContent='✗ Try again 再试一次'; } }; R.append(b); });
+  wrap.append(L,R); s.append($('p','zh','Click an English word, then its Chinese meaning. 先点英语单词，再点中文意思。'),wrap,fb); }
+
+UNITS.forEach((u,i)=>{ const b=$('button'); b.textContent=u.tab; b.onclick=()=>{cur=i; render();}; tabs.append(b); });
+document.getElementById('reset').onclick=render;
+render();
+</script>
+</body>
+</html>
